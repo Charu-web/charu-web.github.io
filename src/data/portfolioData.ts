@@ -1,5 +1,6 @@
 import type {
   FeaturedProject,
+  MoreProject,
   SkillCategory,
   ExperienceItem,
   EducationItem,
@@ -68,6 +69,71 @@ export const ALL_PROJECTS: FeaturedProject[] = [
     liveUrl: 'https://sketch-duel-ai-doodle-battles.vercel.app/',
     githubUrl: 'https://github.com/Charu-web/sketch-duel-ai-doodle-battles',
     imageUrl: './images/projects/doodle-duel-ai.png',
+  },
+];
+
+export const MORE_PROJECTS: MoreProject[] = [
+  {
+    id: 'pixel-art-image-transformer',
+    title: 'Pixel Art Image Transformer',
+    classification: 'Personal Project',
+    description:
+      'An AI-assisted image transformation web application featuring HTML5 Canvas quantization, palette controls, sample presets and live pixel-art export.',
+    technologies: ['React.js', 'TypeScript', 'HTML5 Canvas', 'Node.js', 'REST APIs'],
+    liveUrl: 'https://pixel-art-ai-studio.vercel.app/',
+    githubUrl: 'https://github.com/Charu-web/pixel-art-image-transformer',
+    imageUrl: './images/projects/pixel-art-transformer.jpg',
+  },
+  {
+    id: 'neon-space-shooter',
+    title: 'Neon Space Shooter',
+    classification: 'Experimental Project',
+    description:
+      'A browser-based retro synthwave arcade game built on HTML5 Canvas with custom collision detection, particle dynamics and interactive game controls.',
+    technologies: ['TypeScript', 'HTML5 Canvas', 'CSS3', 'JavaScript'],
+    liveUrl: 'https://charu-web.github.io/neon-space-shooter/',
+    githubUrl: 'https://github.com/Charu-web/neon-space-shooter',
+    imageUrl: './images/projects/neon-space-shooter.jpg',
+  },
+  {
+    id: 'kritours-palette',
+    title: 'Kritours Palette',
+    classification: 'Client Project',
+    description:
+      'A travel and tour package web application showcasing curated destination circuits, filterable itineraries and inquiry navigation.',
+    technologies: ['Next.js 14', 'TypeScript', 'Tailwind CSS'],
+    liveUrl: 'https://kritours-palette.vercel.app/',
+    imageUrl: './images/projects/kritours-palette-ui.jpg',
+  },
+  {
+    id: 'hda-production',
+    title: 'HDA Production Website',
+    classification: 'Client Project',
+    description:
+      'A commercial fashion production and event management website supporting portfolio showcases, service inquiries and responsive navigation.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    liveUrl: 'https://charu-web.github.io/hda-production/',
+    githubUrl: 'https://github.com/Charu-web/hda-production',
+    imageUrl: './images/projects/hda-production-ui.jpg',
+  },
+  {
+    id: 'calory-hive',
+    title: 'Calory Hive',
+    classification: 'Company Work',
+    context: 'Volna Technologies',
+    description:
+      'Contributed responsive UI/UX, React.js frontend interfaces, Node.js/Express.js backend services, REST API integration and MongoDB persistence.',
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs'],
+  },
+  {
+    id: 'pet-engine',
+    title: 'Pet Engine',
+    classification: 'Company Work',
+    context: 'Volna Technologies',
+    description:
+      'Built animated frontend views and interactive UI components for an AI-focused digital pet application using TypeScript and React.',
+    technologies: ['TypeScript', 'React', 'Interactive UI'],
+    githubUrl: 'https://github.com/Charu-web/Pet-Engine-AI',
   },
 ];
 

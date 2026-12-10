@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
+import { MoreProjects } from './components/MoreProjects';
 import { Experience } from './components/Experience';
 import { Skills } from './components/Skills';
 import { About } from './components/About';
@@ -54,6 +55,7 @@ export function App() {
       <main id="main-content" className="flex-grow">
         <Hero />
         <Projects />
+        <MoreProjects />
         <Experience />
         <Skills />
         <About onContactClick={scrollToContact} />

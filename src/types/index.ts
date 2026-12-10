@@ -9,6 +9,24 @@ export interface FeaturedProject {
   imageUrl?: string;
 }
 
+export type ProjectClassification =
+  | 'Personal Project'
+  | 'Client Project'
+  | 'Company Work'
+  | 'Experimental Project';
+
+export interface MoreProject {
+  id: string;
+  title: string;
+  classification: ProjectClassification;
+  context?: string;
+  description: string;
+  technologies: string[];
+  liveUrl?: string;
+  githubUrl?: string;
+  imageUrl?: string;
+}
+
 export interface ExperienceItem {
   id: string;
   company: string;
