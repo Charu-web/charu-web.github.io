@@ -1,60 +1,19 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
-import Lenis from 'lenis';
-import 'lenis/dist/lenis.css';
-import { CustomCursor } from './components/CustomCursor';
+import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { BrandRibbon } from './components/BrandRibbon';
-import { Services } from './components/Services';
 import { Projects } from './components/Projects';
-import { About } from './components/About';
 import { Experience } from './components/Experience';
 import { Skills } from './components/Skills';
-import { FreelanceModels } from './components/FreelanceModels';
+import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
-import type { FeaturedProject } from './types';
-import { PERSONAL_INFO, ALL_PROJECTS } from './data/portfolioData';
-
-const CaseStudyModal = lazy(() =>
-  import('./components/CaseStudyModal').then((module) => ({ default: module.CaseStudyModal }))
-);
+import { PERSONAL_INFO } from './data/portfolioData';
 
 export function App() {
-  const [selectedCaseStudy, setSelectedCaseStudy] = useState<FeaturedProject | null>(null);
   const [toastMessage, setToastMessage] = useState<string>('');
   const [toastVisible, setToastVisible] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
-
-  // Top Minimal Scroll Progress Bar with Golden Accent
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
-
-  // Initialize Lenis smooth scrolling (respects prefers-reduced-motion)
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    let rafId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-    };
-  }, []);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -67,7 +26,7 @@ export function App() {
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
     setCopiedEmail(true);
-    showToast(`Copied ${PERSONAL_INFO.email} to clipboard!`);
+    showToast(`Copied ${PERSONAL_INFO.email} to clipboard.`);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
@@ -79,70 +38,33 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0c0d19] text-[#f1f5f9] flex flex-col selection:bg-amber-400 selection:text-zinc-950 relative overflow-x-hidden font-sans">
-      
-      {/* Golden Accent Scroll Progress Bar */}
-      <motion.div
-        style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 h-[2px] bg-amber-400 origin-left z-50 pointer-events-none"
-      />
+    <div className="min-h-screen bg-[#F5F2EC] text-[#202A35] flex flex-col selection:bg-[#B69A68]/25 selection:text-[#202A35] relative overflow-x-hidden font-sans">
+      {/* Skip to Main Content link for keyboard & screen-reader accessibility */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-md focus:bg-[#202A35] focus:text-[#FFFFFF] focus:text-sm focus:font-medium focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
 
-      {/* Global Minimal Interactive Cursor */}
-      <CustomCursor />
-
-      {/* Figma Midnight Navbar with CHARU✦ */}
+      {/* Navigation */}
       <Navbar />
 
-      {/* Main Content Journey Matching Figma Desktop - 7 Structure */}
-      <main className="flex-grow">
-        {/* 1. Hero with 3-Column Layout: Intro & Bio, Central Developer Card, Vertical Stats */}
-        <Hero
-          onCopyEmail={handleCopyEmail}
-          copiedEmail={copiedEmail}
-        />
-
-        {/* 2. Platform & Technology Ribbon (Figma's Behance/Dribbble/Upwork/Fiverr strip) */}
-        <BrandRibbon />
-
-        {/* 3. My Awesome Services (Left Heading + 3 Horizontal Cards on Right) */}
-        <Services />
-
-        {/* 4. Our Portfolio (3-Column Project Mockup Cards + Filter Controls) */}
-        <Projects onSelectCaseStudy={(project) => setSelectedCaseStudy(project)} />
-
-        {/* 5. Endorsement & Identity (Figma Testimonial Quote + Portrait Card) */}
-        <About onContactClick={scrollToContact} />
-
-        {/* 6. Professional Experience Timeline */}
+      {/* Main Content */}
+      <main id="main-content" className="flex-grow">
+        <Hero />
+        <Projects />
         <Experience />
-
-        {/* 7. Tools & Technical Index */}
         <Skills />
-
-        {/* 8. International Client Collaboration & Engagement Models */}
-        <FreelanceModels onContactClick={scrollToContact} />
-
-        {/* 9. Contact Banner: Want to make awesome and impactful Product? */}
+        <About onContactClick={scrollToContact} />
         <Contact
           onCopyEmail={handleCopyEmail}
           copiedEmail={copiedEmail}
         />
       </main>
 
-      {/* Dark Footer */}
-      <Footer onCopyEmail={handleCopyEmail} />
-
-      {/* Case Study Full Reader Modal (Code-split with Suspense) */}
-      <Suspense fallback={null}>
-        {selectedCaseStudy && (
-          <CaseStudyModal
-            project={selectedCaseStudy}
-            onClose={() => setSelectedCaseStudy(null)}
-            onSelectProject={(project) => setSelectedCaseStudy(project)}
-            allProjects={ALL_PROJECTS}
-          />
-        )}
-      </Suspense>
+      {/* Footer */}
+      <Footer />
 
       {/* Toast Notification */}
       <Toast
@@ -150,7 +72,6 @@ export function App() {
         visible={toastVisible}
         onClose={() => setToastVisible(false)}
       />
-
     </div>
   );
 }

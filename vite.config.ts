@@ -1,14 +1,11 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
 // https://vite.dev/config/
 export default defineConfig({
   base: './',
-  plugins: [
-    react(),
-    tailwindcss()
-  ],
+  plugins: [react(), tailwindcss()],
   build: {
     chunkSizeWarningLimit: 600,
     rollupOptions: {
@@ -17,12 +14,6 @@ export default defineConfig({
           if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
             return 'vendor-react';
           }
-          if (id.includes('node_modules/framer-motion/')) {
-            return 'vendor-motion';
-          }
-          if (id.includes('node_modules/lenis/')) {
-            return 'vendor-lenis';
-          }
           if (id.includes('node_modules/lucide-react/')) {
             return 'vendor-icons';
           }
@@ -30,5 +21,4 @@ export default defineConfig({
       },
     },
   },
-})
-
+});

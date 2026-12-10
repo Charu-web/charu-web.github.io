@@ -1,118 +1,144 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Briefcase, Calendar, ChevronRight } from 'lucide-react';
-import { EXPERIENCE_ITEMS } from '../data/portfolioData';
+import React from 'react';
+import { EXPERIENCE_ITEMS, EDUCATION_ITEMS } from '../data/portfolioData';
 
 export const Experience: React.FC = () => {
-  const shouldReduceMotion = useReducedMotion();
-  const [hoveredId, setHoveredId] = useState<string | null>(EXPERIENCE_ITEMS[0]?.id || null);
-  const editorialEase = [0.16, 1, 0.3, 1] as const;
-
   return (
-    <section 
-      id="experience" 
-      className="py-24 sm:py-36 px-6 sm:px-8 lg:px-12 max-w-7xl mx-auto relative z-10 text-left"
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="bg-[#FFFFFF] border-b border-[#E5E0D7]"
     >
-      {/* Background ambient glow */}
-      <div className="absolute top-1/2 right-1/4 w-80 h-80 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        {/* Section Header */}
+        <header className="max-w-2xl space-y-3 pb-12 sm:pb-16 border-b border-[#E5E0D7]">
+          <div className="flex items-center gap-3 text-xs font-mono-code uppercase tracking-[0.14em] text-[#8A6F3E]">
+            <span className="inline-block w-6 h-[1.5px] bg-[#B69A68]" aria-hidden="true" />
+            <span>Background</span>
+          </div>
+          <h2
+            id="experience-heading"
+            className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-medium text-[#202A35] tracking-[-0.02em] leading-[1.15]"
+          >
+            Experience &amp; Education
+          </h2>
+          <p className="text-base text-[#475569] leading-relaxed">
+            Professional web development experience and engineering education.
+          </p>
+        </header>
 
-      {/* Section Header */}
-      <motion.div 
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: editorialEase }}
-        className="pb-12 space-y-2"
-      >
-        <span className="font-mono text-xs font-semibold tracking-widest uppercase text-amber-400 block">
-          CAREER TIMELINE
-        </span>
-        <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-          Professional Experience
-        </h2>
-        <div className="w-12 h-1 bg-amber-400 rounded-full my-2" />
-        <p className="font-sans text-sm text-zinc-300 max-w-md pt-1">
-          Production software engineering, full stack workflows, and verified project outcomes.
-        </p>
-      </motion.div>
+        {/* Two-Part Editorial Layout: Professional Experience + Academic Foundation */}
+        <div className="divide-y divide-[#E5E0D7]">
+          {/* Part 1: Professional Experience */}
+          <div className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            <div className="lg:col-span-4 space-y-2">
+              <p className="font-mono-code text-xs uppercase tracking-[0.12em] text-[#8A6F3E]">
+                01 · Experience
+              </p>
+              <h3 className="font-editorial text-2xl font-medium text-[#202A35]">
+                Work History
+              </h3>
+            </div>
 
-      {/* Horizontal Experience List in Dark Navy Cards */}
-      <div className="space-y-4">
-        {EXPERIENCE_ITEMS.map((item, index) => {
-          const isSelected = hoveredId === item.id;
+            <div className="lg:col-span-8">
+              <ol className="relative border-l border-[#E5E0D7] pl-6 sm:pl-8 space-y-10">
+                {EXPERIENCE_ITEMS.map((item) => (
+                  <li key={item.id} className="relative">
+                    {/* Timeline Marker */}
+                    <span
+                      className="absolute -left-[29px] sm:-left-[37px] top-2 w-2.5 h-2.5 rounded-full bg-[#B69A68] ring-4 ring-[#FFFFFF]"
+                      aria-hidden="true"
+                    />
 
-          return (
-            <motion.div
-              key={item.id}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: index * 0.08, ease: editorialEase }}
-              onMouseEnter={() => setHoveredId(item.id)}
-              onClick={() => setHoveredId(isSelected ? null : item.id)}
-              className={`rounded-2xl border p-6 sm:p-7 transition-all duration-300 cursor-pointer ${
-                isSelected 
-                  ? 'bg-[#181d33] border-amber-400/50 shadow-xl shadow-black/30' 
-                  : 'bg-[#131627]/80 hover:bg-[#15192c] border-white/[0.08]'
-              }`}
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <Briefcase className="w-4 h-4 text-amber-400" />
-                    <h3 className="font-sans text-xl sm:text-2xl font-bold text-white">
-                      {item.company}
-                    </h3>
-                  </div>
-                  <p className="font-sans text-sm text-amber-300/90 font-medium">
-                    {item.role}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-1.5 font-mono text-xs text-zinc-400">
-                    <Calendar className="w-3.5 h-3.5" />
-                    <span>{item.period}</span>
-                  </div>
-                  <ChevronRight className={`w-4 h-4 text-zinc-400 transition-transform ${isSelected ? 'rotate-90 text-amber-400' : ''}`} />
-                </div>
-              </div>
-
-              {/* Responsibilities & Technologies */}
-              <AnimatePresence>
-                {isSelected && (
-                  <motion.div
-                    initial={shouldReduceMotion ? false : { opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3, ease: editorialEase }}
-                    className="pt-5 mt-4 border-t border-white/[0.08] space-y-4 overflow-hidden"
-                  >
-                    <ul className="space-y-2 text-sm text-zinc-300 leading-relaxed font-sans">
-                      {item.responsibilities.map((resp, i) => (
-                        <li key={i} className="flex items-start gap-2.5">
-                          <span className="text-amber-400 mt-1">{'\u2022'}</span>
-                          <span>{resp}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {item.technologies.map((tech) => (
-                        <span 
-                          key={tech} 
-                          className="text-xs font-mono text-zinc-300 bg-white/[0.06] px-2.5 py-1 rounded-lg border border-white/[0.08]"
-                        >
-                          {tech}
+                    <article className="space-y-4">
+                      {/* Role, Company & Period */}
+                      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+                        <div>
+                          <h4 className="font-editorial text-2xl font-medium text-[#202A35] leading-snug">
+                            {item.company}
+                          </h4>
+                          <p className="text-sm sm:text-base font-medium text-[#8A6F3E] mt-0.5">
+                            {item.role}
+                          </p>
+                        </div>
+                        <span className="font-mono-code text-xs sm:text-[13px] text-[#64748B] whitespace-nowrap">
+                          {item.period}
                         </span>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          );
-        })}
+                      </div>
+
+                      {/* Verified Responsibilities (Always Visible) */}
+                      <ul className="space-y-2.5 pt-1 text-sm sm:text-[15px] text-[#475569] leading-[1.7]">
+                        {item.responsibilities.map((resp, idx) => (
+                          <li key={idx} className="flex items-start gap-3">
+                            <span
+                              className="inline-block w-1.5 h-1.5 rounded-full bg-[#B69A68] mt-[10px] shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>{resp}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {/* Technology Stack Tags */}
+                      <ul
+                        aria-label={`Technologies used at ${item.company}`}
+                        className="flex flex-wrap gap-2 pt-2"
+                      >
+                        {item.technologies.map((tech) => (
+                          <li
+                            key={tech}
+                            className="font-mono-code text-[11px] sm:text-xs text-[#202A35] bg-[#F5F2EC] border border-[#E5E0D7] px-2.5 py-1 rounded-[4px]"
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
+          {/* Part 2: Education */}
+          <div className="pt-12 sm:pt-16 pb-2 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            <div className="lg:col-span-4 space-y-2">
+              <p className="font-mono-code text-xs uppercase tracking-[0.12em] text-[#8A6F3E]">
+                02 · Education
+              </p>
+              <h3 className="font-editorial text-2xl font-medium text-[#202A35]">
+                Academic Background
+              </h3>
+            </div>
+
+            <div className="lg:col-span-8">
+              <ol className="relative border-l border-[#E5E0D7] pl-6 sm:pl-8 space-y-8">
+                {EDUCATION_ITEMS.map((edu) => (
+                  <li key={edu.id} className="relative">
+                    {/* Timeline Marker */}
+                    <span
+                      className="absolute -left-[29px] sm:-left-[37px] top-2 w-2.5 h-2.5 rounded-full bg-[#D4CCC0] ring-4 ring-[#FFFFFF]"
+                      aria-hidden="true"
+                    />
+
+                    <article className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+                      <div className="space-y-1">
+                        <h4 className="font-editorial text-xl sm:text-2xl font-medium text-[#202A35] leading-snug">
+                          {edu.degree}, {edu.field}
+                        </h4>
+                        <p className="text-sm sm:text-[15px] text-[#475569]">
+                          {edu.institution}
+                        </p>
+                      </div>
+                      <span className="font-mono-code text-xs sm:text-[13px] text-[#64748B] whitespace-nowrap">
+                        {edu.period}
+                      </span>
+                    </article>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

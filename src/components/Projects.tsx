@@ -1,104 +1,145 @@
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { ALL_PROJECTS } from '../data/portfolioData';
-import type { FeaturedProject } from '../types';
-import { FigmaProjectCard } from './FigmaProjectCard';
+import { GithubIcon } from './Icons';
 
-interface ProjectsProps {
-  onSelectCaseStudy: (project: FeaturedProject) => void;
-}
-
-export const Projects: React.FC<ProjectsProps> = ({ onSelectCaseStudy }) => {
-  const [activeFilter, setActiveFilter] = useState<'All' | 'Full Stack' | 'AI & Web' | 'Production'>('All');
-  const shouldReduceMotion = useReducedMotion();
-  const editorialEase = [0.16, 1, 0.3, 1] as const;
-
-  const filteredProjects = ALL_PROJECTS.filter((project) => {
-    if (activeFilter === 'All') return true;
-    if (activeFilter === 'Full Stack') {
-      return project.filterCategory === 'App' || project.technologies.includes('Node.js');
-    }
-    if (activeFilter === 'AI & Web') {
-      return project.category.includes('AI') || project.technologies.includes('OpenAI API');
-    }
-    if (activeFilter === 'Production') {
-      return project.liveUrl && !project.liveUrl.includes('github.com');
-    }
-    return true;
-  });
-
+export const Projects: React.FC = () => {
   return (
-    <section 
-      id="projects" 
-      className="py-24 sm:py-36 px-6 sm:px-8 lg:px-12 max-w-7xl mx-auto relative z-10"
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="bg-[#F5F2EC] border-b border-[#E5E0D7]"
     >
-      {/* Background ambient glow */}
-      <div className="absolute top-1/3 right-10 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-
-      {/* Section Header: Featured Projects & See All */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 text-left">
-        <motion.div 
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: editorialEase }}
-          className="space-y-2"
-        >
-          <span className="font-mono text-xs font-semibold tracking-widest uppercase text-amber-400 block">
-            SELECTED WORKS
-          </span>
-          <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-            Featured Projects
-          </h2>
-          <div className="w-12 h-1 bg-amber-400 rounded-full my-2" />
-          <p className="font-sans text-sm text-zinc-300 max-w-md pt-1">
-            Production-ready full stack architectures, real-time interactive apps, and AI-integrated applications.
-          </p>
-        </motion.div>
-
-        {/* Filter Controls & "See All" */}
-        <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-          <div className="flex items-center gap-2 p-1 rounded-xl bg-white/[0.04] border border-white/[0.08]">
-            {(['All', 'Full Stack', 'AI & Web', 'Production'] as const).map((filter) => (
-              <button
-                key={filter}
-                onClick={() => setActiveFilter(filter)}
-                className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                  activeFilter === filter
-                    ? 'bg-amber-400 text-zinc-950 font-bold shadow-sm'
-                    : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                {filter}
-              </button>
-            ))}
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        {/* Section Header */}
+        <header className="max-w-2xl space-y-3 pb-14 sm:pb-16 border-b border-[#E5E0D7]">
+          <div className="flex items-center gap-3 text-xs font-mono-code uppercase tracking-[0.14em] text-[#8A6F3E]">
+            <span className="inline-block w-6 h-[1.5px] bg-[#B69A68]" aria-hidden="true" />
+            <span>Selected Work</span>
           </div>
-
-          <a
-            href="https://github.com/Charu-web"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors group py-1"
+          <h2
+            id="projects-heading"
+            className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-medium text-[#202A35] tracking-[-0.02em] leading-[1.15]"
           >
-            <span>See All</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
+            Selected Projects
+          </h2>
+          <p className="text-base text-[#475569] leading-relaxed">
+            Three full-stack web applications built with modern React, Next.js, Node.js and database architectures.
+          </p>
+        </header>
+
+        {/* Alternating Editorial Project Rows */}
+        <div className="divide-y divide-[#E5E0D7]">
+          {ALL_PROJECTS.map((project, index) => {
+            const isReversed = index % 2 === 1;
+            const indexLabel = String(index + 1).padStart(2, '0');
+
+            return (
+              <article
+                key={project.id}
+                className="py-14 sm:py-20 first:pt-12 sm:first:pt-16 last:pb-4"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  {/* Genuine Application Screenshot Column */}
+                  <div
+                    className={`lg:col-span-7 ${
+                      isReversed ? 'lg:order-2' : 'lg:order-1'
+                    }`}
+                  >
+                    {project.imageUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open live deployment of ${project.title}`}
+                        className="group block rounded-md bg-[#FFFFFF] border border-[#E5E0D7] p-2 sm:p-2.5 shadow-[0_6px_24px_rgba(32,42,53,0.05)] hover:border-[#B69A68] hover:shadow-[0_10px_30px_rgba(32,42,53,0.09)] transition-all duration-300"
+                      >
+                        <div className="aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-[#EDE8DF] border border-[#E5E0D7]/70">
+                          <img
+                            src={project.imageUrl}
+                            alt={`${project.title} live application interface screenshot`}
+                            loading="lazy"
+                            decoding="async"
+                            width={1280}
+                            height={800}
+                            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                          />
+                        </div>
+                      </a>
+                    )}
+                  </div>
+
+                  {/* Editorial Project Details Column */}
+                  <div
+                    className={`lg:col-span-5 space-y-5 ${
+                      isReversed ? 'lg:order-1' : 'lg:order-2'
+                    }`}
+                  >
+                    {/* Index & Category */}
+                    <div className="flex items-center gap-3 font-mono-code text-xs text-[#64748B]">
+                      <span className="text-[#8A6F3E] font-medium">{indexLabel}</span>
+                      <span className="w-5 h-[1px] bg-[#D4CCC0]" aria-hidden="true" />
+                      <span className="uppercase tracking-[0.08em]">{project.category}</span>
+                    </div>
+
+                    {/* Project Title */}
+                    <h3 className="font-editorial text-2xl sm:text-3xl font-medium text-[#202A35] tracking-[-0.015em] leading-snug">
+                      {project.title}
+                    </h3>
+
+                    {/* Technical Description */}
+                    <p className="text-sm sm:text-[15px] text-[#475569] leading-[1.75]">
+                      {project.description}
+                    </p>
+
+                    {/* Verified Technology Labels */}
+                    <ul
+                      aria-label={`Technologies used in ${project.title}`}
+                      className="flex flex-wrap gap-2 pt-1"
+                    >
+                      {project.technologies.map((tech) => (
+                        <li
+                          key={tech}
+                          className="font-mono-code text-[11px] sm:text-xs text-[#202A35] bg-[#FFFFFF] border border-[#E5E0D7] px-2.5 py-1 rounded-[4px]"
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* Functional Action Links */}
+                    <div className="flex flex-wrap items-center gap-4 pt-3">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-md bg-[#202A35] text-[#FFFFFF] text-sm font-medium hover:bg-[#2F3D4D] transition-colors"
+                        >
+                          <span>Live Project</span>
+                          <ArrowUpRight className="w-4 h-4 text-[#D8C39E]" aria-hidden="true" />
+                        </a>
+                      )}
+
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-md bg-[#FFFFFF] text-[#202A35] border border-[#E5E0D7] hover:border-[#B69A68] text-sm font-medium transition-colors"
+                        >
+                          <GithubIcon className="w-4 h-4" />
+                          <span>Source Code</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
-
-      {/* 3-Column Responsive Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        {filteredProjects.map((project, index) => (
-          <FigmaProjectCard
-            key={project.id}
-            project={project}
-            index={index}
-            onSelectCaseStudy={onSelectCaseStudy}
-          />
-        ))}
-      </div>
-
     </section>
   );
 };

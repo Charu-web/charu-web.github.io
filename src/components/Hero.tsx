@@ -1,172 +1,165 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Mail, Check, Copy } from 'lucide-react';
-import { HeroCardVisual } from './HeroCardVisual';
+import { ArrowDownRight, Download, Mail } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from './Icons';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
-interface HeroProps {
-  onCopyEmail: () => void;
-  copiedEmail: boolean;
-}
+const RESUME_PATH = './Charu_Sonker_Full_Stack_Developer_Resume.pdf';
+const RESUME_FILENAME = 'Charu_Sonker_Full_Stack_Developer_Resume.pdf';
 
-export const Hero: React.FC<HeroProps> = ({
-  onCopyEmail,
-  copiedEmail,
-}) => {
-  const shouldReduceMotion = useReducedMotion();
+const CORE_TECHNOLOGIES = [
+  'React.js',
+  'Next.js',
+  'TypeScript',
+  'Node.js',
+  'Express.js',
+  'MongoDB',
+  'PostgreSQL',
+];
 
-  const scrollToProjects = (e: React.MouseEvent) => {
+export const Hero: React.FC = () => {
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
-    const projectsSection = document.getElementById('projects');
-    if (projectsSection) {
-      projectsSection.scrollIntoView({ behavior: 'smooth' });
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
     }
   };
-
-  const scrollToContact = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const stats = [
-    { label: 'Completed Projects', value: '12+' },
-    { label: 'Core Specialization', value: 'Full Stack' },
-    { label: 'Primary Architecture', value: 'Next · Node' },
-  ];
-
-  const editorialEase = [0.16, 1, 0.3, 1] as const;
 
   return (
-    <section 
-      id="home" 
-      className="relative min-h-[90vh] lg:min-h-[94vh] flex items-center pt-28 sm:pt-32 pb-16 px-6 sm:px-8 lg:px-12 max-w-7xl mx-auto overflow-hidden text-left"
+    <section
+      id="home"
+      aria-labelledby="hero-heading"
+      className="bg-[#F5F2EC] border-b border-[#E5E0D7]"
     >
-      {/* Ambient Radial Glows */}
-      <div className="absolute top-1/4 right-5 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 left-0 w-80 h-80 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
-        
-        {/* ========================================================
-            COLUMN 1: COMMERCIAL VALUE PROPOSITION & CTAs
-            ======================================================== */}
-        <motion.div 
-          initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, ease: editorialEase }}
-          className="lg:col-span-5 flex flex-col items-start space-y-4"
-        >
-          {/* Availability Status Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-mono text-[11px] font-semibold tracking-wider uppercase text-emerald-300">
-              AVAILABLE FOR FREELANCE PROJECTS
-            </span>
-          </div>
-
-          {/* Approved Commercial Outcome Headline */}
-          <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.12]">
-            I Build Web Applications, E&#8209;Commerce Stores &amp; Custom SaaS Solutions.
-          </h1>
-
-          {/* Golden Amber Accent Divider */}
-          <div className="w-14 h-1 bg-amber-400 rounded-full my-1 shadow-sm shadow-amber-400/50" />
-
-          {/* Approved Supporting Introduction */}
-          <p className="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed max-w-lg pt-1">
-            Hi, I'm Charu Sonker — Full Stack Developer. I help businesses turn ideas and designs into modern, functional digital products using React, Next.js, Node.js, and modern databases.
-          </p>
-
-          {/* Primary & Secondary Hero CTAs */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            {/* Primary CTA */}
-            <a
-              href="#projects"
-              onClick={scrollToProjects}
-              className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm tracking-wide uppercase hover:bg-amber-300 transition-all duration-200 shadow-lg shadow-amber-400/20 cursor-pointer"
-            >
-              <span>View Selected Work</span>
-              <ArrowDown className="w-4 h-4 text-zinc-950 group-hover:translate-y-0.5 transition-transform" />
-            </a>
-
-            {/* Secondary CTA */}
-            <a
-              href="#contact"
-              onClick={scrollToContact}
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-white/20 text-zinc-200 hover:text-white hover:border-amber-400/60 hover:bg-white/[0.04] transition-all text-xs sm:text-sm font-semibold cursor-pointer"
-            >
-              <span>Start a Project</span>
-              <ArrowUpRight className="w-4 h-4 text-amber-400" />
-            </a>
-          </div>
-
-          {/* Direct Email Access Strip */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-2 text-xs font-mono text-zinc-400">
-            <span className="text-zinc-500 text-[11px] uppercase tracking-wider whitespace-nowrap">Direct Email:</span>
-            <a
-              href={`mailto:${PERSONAL_INFO.email}?subject=Project%20Inquiry%20%E2%80%93%20Full%20Stack%20Development`}
-              className="text-amber-400 hover:text-amber-300 transition-colors font-medium flex items-center gap-1.5 whitespace-nowrap"
-              title="Click to open email client"
-            >
-              <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span>{PERSONAL_INFO.email}</span>
-            </a>
-            <button
-              onClick={onCopyEmail}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-300 hover:text-white transition-colors cursor-pointer text-[10px] shrink-0"
-              title="Copy email to clipboard"
-            >
-              {copiedEmail ? (
-                <>
-                  <Check className="w-3 h-3 text-emerald-400" />
-                  <span className="text-emerald-400">Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3 h-3 text-zinc-400" />
-                  <span>Copy</span>
-                </>
-              )}
-            </button>
-          </div>
-        </motion.div>
-
-        {/* ========================================================
-            COLUMN 2: CENTRAL PRODUCTION PORTFOLIO COMPOSITION
-            ======================================================== */}
-        <motion.div 
-          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: editorialEase }}
-          className="lg:col-span-5 flex items-center justify-center my-4 lg:my-0"
-        >
-          <HeroCardVisual />
-        </motion.div>
-
-        {/* ========================================================
-            COLUMN 3: VERTICAL STATS STACK
-            ======================================================== */}
-        <motion.div 
-          initial={shouldReduceMotion ? false : { opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.2, ease: editorialEase }}
-          className="lg:col-span-2 flex flex-row lg:flex-col items-start lg:items-end justify-between sm:justify-around lg:justify-center gap-4 sm:gap-6 lg:gap-8 text-left lg:text-right pt-4 lg:pt-0 border-t lg:border-t-0 border-white/[0.08]"
-        >
-          {stats.map((stat) => (
-            <div key={stat.label} className="space-y-1">
-              <span className="font-sans text-xs sm:text-sm text-zinc-400 block max-w-[110px] sm:max-w-[130px] lg:max-w-none">
-                {stat.label}
-              </span>
-              <span className="font-sans text-xl sm:text-2xl lg:text-2xl xl:text-3xl font-extrabold text-white tracking-tight block sm:whitespace-nowrap lg:whitespace-nowrap">
-                {stat.value}
-              </span>
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 lg:pt-24 pb-16 sm:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center animate-editorial-in">
+          {/* Left Column: Editorial Introduction & CTAs */}
+          <div className="lg:col-span-7 space-y-6 sm:space-y-7">
+            {/* Subtle Editorial Accent Line + Location */}
+            <div className="flex items-center gap-3 text-xs font-mono-code tracking-wide uppercase text-[#64748B]">
+              <span className="inline-block w-8 h-[1.5px] bg-[#B69A68]" aria-hidden="true" />
+              <span>{PERSONAL_INFO.location}</span>
             </div>
-          ))}
-        </motion.div>
 
+            {/* Primary Headline & Role */}
+            <div className="space-y-2.5">
+              <h1
+                id="hero-heading"
+                className="font-editorial text-4xl sm:text-5xl lg:text-[56px] font-medium text-[#202A35] tracking-[-0.02em] leading-[1.08]"
+              >
+                Hi, I&apos;m Charu Sonker.
+              </h1>
+              <p className="font-sans text-xl sm:text-2xl font-semibold text-[#8A6F3E] tracking-[-0.015em]">
+                Full Stack Web Developer
+              </p>
+            </div>
+
+            {/* Supporting Copy */}
+            <p className="text-base sm:text-[17px] text-[#475569] leading-[1.7] max-w-xl">
+              I build responsive, user-focused web applications with modern frontend technologies and reliable backend integrations.
+            </p>
+
+            {/* Concise Verified Technology Line */}
+            <div className="pt-0.5">
+              <div
+                aria-label="Core technologies"
+                className="inline-flex flex-wrap items-center gap-x-2 gap-y-1.5 px-4 py-2.5 rounded-md bg-[#FFFFFF] border border-[#E5E0D7] text-xs font-mono-code text-[#202A35]"
+              >
+                {CORE_TECHNOLOGIES.map((tech, index) => (
+                  <React.Fragment key={tech}>
+                    <span>{tech}</span>
+                    {index < CORE_TECHNOLOGIES.length - 1 && (
+                      <span className="text-[#B69A68]" aria-hidden="true">
+                        ·
+                      </span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+
+            {/* Primary CTAs & Secondary Links */}
+            <div className="pt-2 space-y-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="#projects"
+                  onClick={(e) => scrollToSection(e, 'projects')}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-md bg-[#202A35] text-[#FFFFFF] text-sm font-medium hover:bg-[#2F3D4D] transition-colors shadow-[0_1px_2px_rgba(32,42,53,0.12)]"
+                >
+                  <span>View Projects</span>
+                  <ArrowDownRight className="w-4 h-4 text-[#D8C39E]" aria-hidden="true" />
+                </a>
+
+                <a
+                  href={RESUME_PATH}
+                  download={RESUME_FILENAME}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-md bg-[#FFFFFF] text-[#202A35] border border-[#E5E0D7] hover:border-[#B69A68] text-sm font-medium transition-colors"
+                >
+                  <Download className="w-4 h-4 text-[#8A6F3E]" aria-hidden="true" />
+                  <span>Download Resume</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm">
+                <a
+                  href={PERSONAL_INFO.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#475569] hover:text-[#202A35] font-medium transition-colors py-1"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                  <span>GitHub</span>
+                </a>
+
+                <span className="text-[#D4CCC0]" aria-hidden="true">
+                  /
+                </span>
+
+                <a
+                  href={PERSONAL_INFO.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#475569] hover:text-[#202A35] font-medium transition-colors py-1"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
+                  <span>LinkedIn</span>
+                </a>
+
+                <span className="text-[#D4CCC0]" aria-hidden="true">
+                  /
+                </span>
+
+                <a
+                  href="#contact"
+                  onClick={(e) => scrollToSection(e, 'contact')}
+                  className="inline-flex items-center gap-1.5 text-[#475569] hover:text-[#202A35] font-medium transition-colors py-1"
+                >
+                  <Mail className="w-4 h-4 text-[#8A6F3E]" aria-hidden="true" />
+                  <span>Contact Me</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Editorial Portrait Frame */}
+          <div className="lg:col-span-5 flex justify-start lg:justify-end">
+            <figure className="w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px]">
+              <div className="relative aspect-[4/5] w-full rounded-md bg-[#FFFFFF] border border-[#E5E0D7] p-2.5 sm:p-3 shadow-[0_8px_28px_rgba(32,42,53,0.07)]">
+                <div className="w-full h-full overflow-hidden rounded-[4px] bg-[#EDE8DF]">
+                  <img
+                    src="./images/charu-professional-portrait.jpg"
+                    alt="Charu Sonker, Full Stack Web Developer"
+                    width={800}
+                    height={1000}
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover object-[center_18%]"
+                  />
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
   );
